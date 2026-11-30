@@ -6,6 +6,9 @@ const nav = document.getElementById("nav");
 const productList = document.getElementById("product-list");
 const productError = document.getElementById("product-error");
 const filterButtons = document.querySelectorAll(".filter-btn");
+const searchInput = document.getElementById("search");
+const sortSelect = document.getElementById("sort");
+const resultCount = document.getElementById("result-count");
 
 const cartOpen = document.getElementById("cart-open");
 const cartClose = document.getElementById("cart-close");
@@ -19,6 +22,8 @@ const cartClear = document.getElementById("cart-clear");
 
 let allProducts = [];
 let currentFilter = "Alle";
+let searchTerm = "";
+let sortMode = "empfohlen";
 let cart = loadCart();
 
 function closeMenu() {
@@ -278,17 +283,55 @@ function updateFilterButtons() {
     });
 }
 
-function renderProducts() {
-    const visibleProducts = currentFilter === "Alle"
+function getVisibleProducts() {
+    let list = currentFilter === "Alle"
         ? allProducts
         : allProducts.filter((product) => product.category === currentFilter);
 
+    const term = searchTerm.trim().toLocaleLowerCase("de");
+
+    if (term) {
+        list = list.filter((product) =>
+            product.name.toLocaleLowerCase("de").includes(term) ||
+            product.category.toLocaleLowerCase("de").includes(term)
+        );
+    }
+
+    list = [...list];
+
+    if (sortMode === "preis-auf") {
+        list.sort((a, b) => a.price - b.price);
+    } else if (sortMode === "preis-ab") {
+        list.sort((a, b) => b.price - a.price);
+    } else if (sortMode === "name") {
+        list.sort((a, b) => a.name.localeCompare(b.name, "de"));
+    }
+
+    return list;
+}
+
+function renderProducts() {
+    const visibleProducts = getVisibleProducts();
+
     productList.replaceChildren();
 
-    if (visibleProducts.length === 0 && allProducts.length > 0) {
+    if (allProducts.length === 0) {
+        resultCount.textContent = "";
+        return;
+    }
+
+    resultCount.textContent =
+        visibleProducts.length + (visibleProducts.length === 1 ? " Produkt" : " Produkte");
+
+    if (visibleProducts.length === 0) {
         const empty = document.createElement("p");
         empty.className = "product-empty";
-        empty.textContent = "In dieser Kategorie gibt es noch keine Produkte.";
+        const term = searchTerm.trim();
+
+        empty.textContent = term
+            ? "Keine Produkte für „" + term + "“ gefunden."
+            : "In dieser Kategorie gibt es noch keine Produkte.";
+
         productList.appendChild(empty);
         return;
     }
@@ -310,6 +353,16 @@ document.addEventListener("click", (event) => {
     if (trigger) {
         setFilter(trigger.dataset.filter);
     }
+});
+
+searchInput.addEventListener("input", () => {
+    searchTerm = searchInput.value;
+    renderProducts();
+});
+
+sortSelect.addEventListener("change", () => {
+    sortMode = sortSelect.value;
+    renderProducts();
 });
 
 async function loadProducts() {
