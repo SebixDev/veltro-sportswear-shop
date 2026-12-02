@@ -26,6 +26,37 @@ let searchTerm = "";
 let sortMode = "empfohlen";
 let cart = loadCart();
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const revealObserver = !reduceMotion && "IntersectionObserver" in window
+    ? new IntersectionObserver(handleReveal, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+    : null;
+
+function handleReveal(entries, observer) {
+    entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, index) => {
+            entry.target.style.setProperty("--reveal-delay", Math.min(index, 6) * 80 + "ms");
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+        });
+}
+
+function revealOnScroll(element) {
+    if (!revealObserver) {
+        return;
+    }
+
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+}
+
+function initReveal() {
+    document
+        .querySelectorAll(".section h2, .toolbar, .category, .site-footer")
+        .forEach(revealOnScroll);
+}
+
 function closeMenu() {
     nav.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
@@ -310,7 +341,7 @@ function getVisibleProducts() {
     return list;
 }
 
-function renderProducts() {
+function renderProducts(animate = false) {
     const visibleProducts = getVisibleProducts();
 
     productList.replaceChildren();
@@ -337,14 +368,20 @@ function renderProducts() {
     }
 
     visibleProducts.forEach((product) => {
-        productList.appendChild(createProductCard(product));
+        const card = createProductCard(product);
+
+        if (animate) {
+            revealOnScroll(card);
+        }
+
+        productList.appendChild(card);
     });
 }
 
 function setFilter(filter) {
     currentFilter = filter;
     updateFilterButtons();
-    renderProducts();
+    renderProducts(true);
 }
 
 document.addEventListener("click", (event) => {
@@ -375,12 +412,13 @@ async function loadProducts() {
 
         allProducts = await response.json();
         pruneCart();
-        renderProducts();
+        renderProducts(true);
     } catch (error) {
         productError.textContent = "Die Produkte konnten nicht geladen werden.";
         console.error(error);
     }
 }
 
+initReveal();
 renderCart();
 loadProducts();
