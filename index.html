@@ -90,6 +90,25 @@
         <p class="copyright">Lernprojekt mit erfundener Beispielmarke. Kein echter Shop.</p>
     </footer>
 
+    <dialog id="quick-dialog" class="quick-dialog" aria-labelledby="quick-title">
+        <div class="quick-inner">
+            <div class="quick-media" aria-hidden="true"></div>
+
+            <div class="quick-info">
+                <div class="quick-head">
+                    <p id="quick-category" class="quick-category"></p>
+                    <button id="quick-close" class="quick-close" type="button">Schließen</button>
+                </div>
+
+                <h2 id="quick-title" class="quick-title"></h2>
+                <p id="quick-price" class="quick-price"></p>
+                <p id="quick-description" class="quick-description"></p>
+
+                <button id="quick-add" class="btn quick-add" type="button" aria-live="polite">In den Warenkorb</button>
+            </div>
+        </div>
+    </dialog>
+
     <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
         <div class="cart-inner">
             <div class="cart-head">
