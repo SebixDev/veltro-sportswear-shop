@@ -1,14 +1,14 @@
 [
-    { "id": 1, "name": "Pulse Training Shirt", "category": "Training", "price": 29.9 },
-    { "id": 2, "name": "Stride Running Shorts", "category": "Running", "price": 34.9 },
-    { "id": 3, "name": "Daily Freizeit Hoodie", "category": "Freizeit", "price": 54.9 },
-    { "id": 4, "name": "Core Training Hoodie", "category": "Training", "price": 59.9 },
-    { "id": 5, "name": "Flow Running Leggings", "category": "Running", "price": 44.9 },
-    { "id": 6, "name": "Relax Jogginghose", "category": "Freizeit", "price": 39.9 },
-    { "id": 7, "name": "Power Training Shorts", "category": "Training", "price": 32.9 },
-    { "id": 8, "name": "Breeze Running Shirt", "category": "Running", "price": 27.9 },
-    { "id": 9, "name": "Everyday T-Shirt", "category": "Freizeit", "price": 24.9 },
-    { "id": 10, "name": "Active Trainingshose", "category": "Training", "price": 44.9 },
-    { "id": 11, "name": "Light Running Jacke", "category": "Running", "price": 64.9 },
-    { "id": 12, "name": "Comfort Freizeit Jacke", "category": "Freizeit", "price": 69.9 }
+    { "id": 1, "name": "Pulse Training Shirt", "category": "Training", "price": 29.9, "description": "Leichtes Shirt für intensive Einheiten. Atmungsaktiv, schnell trocknend und mit lockerem Schnitt für viel Bewegungsfreiheit." },
+    { "id": 2, "name": "Stride Running Shorts", "category": "Running", "price": 34.9, "description": "Kurze Laufshorts aus leichtem Stoff mit breitem, bequemem Bund. Für Intervalle genauso geeignet wie für lange Läufe." },
+    { "id": 3, "name": "Daily Freizeit Hoodie", "category": "Freizeit", "price": 54.9, "description": "Weicher Hoodie für jeden Tag. Bequem geschnitten, angenehm zu tragen und ein Allrounder für Alltag und Freizeit." },
+    { "id": 4, "name": "Core Training Hoodie", "category": "Training", "price": 59.9, "description": "Hoodie für das Aufwärmen und danach. Warm, aber nicht zu schwer, mit Kapuze und Känguru-Tasche." },
+    { "id": 5, "name": "Flow Running Leggings", "category": "Running", "price": 44.9, "description": "Eng anliegende Leggings, die jede Bewegung mitmachen. Ideal für Läufe bei kühlerem Wetter." },
+    { "id": 6, "name": "Relax Jogginghose", "category": "Freizeit", "price": 39.9, "description": "Lockere Jogginghose mit weichem Bund und Kordelzug. Gemacht für entspannte Tage zu Hause und unterwegs." },
+    { "id": 7, "name": "Power Training Shorts", "category": "Training", "price": 32.9, "description": "Robuste Shorts für Kraft- und Funktionstraining. Flexibler Stoff und sicherer Sitz auch bei schnellen Bewegungen." },
+    { "id": 8, "name": "Breeze Running Shirt", "category": "Running", "price": 27.9, "description": "Besonders leichtes Laufshirt mit luftigem Tragegefühl. Trocknet schnell und bleibt auch bei längeren Läufen angenehm." },
+    { "id": 9, "name": "Everyday T-Shirt", "category": "Freizeit", "price": 24.9, "description": "Das schlichte T-Shirt für jeden Tag. Weich, unkompliziert und mit allem kombinierbar." },
+    { "id": 10, "name": "Active Trainingshose", "category": "Training", "price": 44.9, "description": "Trainingshose mit schmalem Schnitt und dehnbarem Stoff. Bequem im Gym und ebenso gut für den Weg dorthin." },
+    { "id": 11, "name": "Light Running Jacke", "category": "Running", "price": 64.9, "description": "Leichte Laufjacke für wechselhaftes Wetter. Lässt sich klein zusammenfalten und passt in jede Tasche." },
+    { "id": 12, "name": "Comfort Freizeit Jacke", "category": "Freizeit", "price": 69.9, "description": "Bequeme Jacke für die Übergangszeit. Zeitloses Design, das sich leicht mit anderen Teilen kombinieren lässt." }
 ]
