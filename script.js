@@ -20,10 +20,20 @@ const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
 const cartClear = document.getElementById("cart-clear");
 
+const quickDialog = document.getElementById("quick-dialog");
+const quickClose = document.getElementById("quick-close");
+const quickCategory = document.getElementById("quick-category");
+const quickTitle = document.getElementById("quick-title");
+const quickPrice = document.getElementById("quick-price");
+const quickDescription = document.getElementById("quick-description");
+const quickAdd = document.getElementById("quick-add");
+
 let allProducts = [];
 let currentFilter = "Alle";
 let searchTerm = "";
 let sortMode = "empfohlen";
+let quickProductId = null;
+let quickResetTimer = null;
 let cart = loadCart();
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -277,6 +287,48 @@ cartItems.addEventListener("click", (event) => {
     }
 });
 
+function resetQuickAddLabel() {
+    clearTimeout(quickResetTimer);
+    quickAdd.textContent = "In den Warenkorb";
+}
+
+function openQuickView(product) {
+    quickProductId = product.id;
+    quickCategory.textContent = product.category;
+    quickTitle.textContent = product.name;
+    quickPrice.textContent = formatPrice(product.price);
+    quickDescription.textContent =
+        product.description || "Zu diesem Produkt gibt es noch keine Beschreibung.";
+    resetQuickAddLabel();
+    quickDialog.showModal();
+}
+
+quickAdd.addEventListener("click", () => {
+    if (quickProductId === null) {
+        return;
+    }
+
+    addToCart(quickProductId);
+    quickAdd.textContent = "Hinzugefügt ✓";
+    clearTimeout(quickResetTimer);
+    quickResetTimer = setTimeout(resetQuickAddLabel, 1400);
+});
+
+quickClose.addEventListener("click", () => {
+    quickDialog.close();
+});
+
+quickDialog.addEventListener("click", (event) => {
+    if (event.target === quickDialog) {
+        quickDialog.close();
+    }
+});
+
+quickDialog.addEventListener("close", () => {
+    resetQuickAddLabel();
+    quickProductId = null;
+});
+
 function createProductCard(product) {
     const card = document.createElement("article");
     card.className = "product-card";
@@ -284,9 +336,28 @@ function createProductCard(product) {
     const image = document.createElement("div");
     image.className = "product-image";
 
+    const quickButton = document.createElement("button");
+    quickButton.className = "quick-btn";
+    quickButton.type = "button";
+    quickButton.setAttribute("aria-label", "Schnellansicht: " + product.name);
+    quickButton.addEventListener("click", () => openQuickView(product));
+
+    const quickLabel = document.createElement("span");
+    quickLabel.className = "quick-label";
+    quickLabel.textContent = "Schnellansicht";
+
+    quickButton.appendChild(quickLabel);
+    image.appendChild(quickButton);
+
     const name = document.createElement("h3");
     name.className = "product-name";
-    name.textContent = product.name;
+
+    const nameButton = document.createElement("button");
+    nameButton.className = "name-btn";
+    nameButton.type = "button";
+    nameButton.textContent = product.name;
+    nameButton.addEventListener("click", () => openQuickView(product));
+    name.appendChild(nameButton);
 
     const category = document.createElement("p");
     category.className = "product-category";
