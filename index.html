@@ -120,12 +120,21 @@
 
             <ul id="cart-items" class="cart-items"></ul>
 
+            <div id="cart-shipping" class="cart-shipping" hidden>
+                <p id="cart-shipping-text" class="cart-shipping-text"></p>
+                <div id="cart-shipping-bar" class="shipping-bar" role="progressbar" aria-label="Fortschritt bis zum kostenlosen Versand" aria-valuemin="0">
+                    <span id="cart-shipping-fill" class="shipping-fill"></span>
+                </div>
+            </div>
+
             <div id="cart-foot" class="cart-foot" hidden>
                 <p class="cart-total">Gesamt: <span id="cart-total">0,00 €</span></p>
                 <button id="cart-clear" class="cart-clear" type="button">Warenkorb leeren</button>
             </div>
         </div>
     </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
