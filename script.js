@@ -1,5 +1,6 @@
 const CART_KEY = "veltro-cart";
 const MAX_QUANTITY = 99;
+const FREE_SHIPPING_CENTS = 5000;
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.getElementById("nav");
@@ -19,6 +20,10 @@ const cartFoot = document.getElementById("cart-foot");
 const cartCount = document.getElementById("cart-count");
 const cartTotal = document.getElementById("cart-total");
 const cartClear = document.getElementById("cart-clear");
+const cartShipping = document.getElementById("cart-shipping");
+const cartShippingText = document.getElementById("cart-shipping-text");
+const cartShippingBar = document.getElementById("cart-shipping-bar");
+const cartShippingFill = document.getElementById("cart-shipping-fill");
 
 const quickDialog = document.getElementById("quick-dialog");
 const quickClose = document.getElementById("quick-close");
@@ -28,12 +33,16 @@ const quickPrice = document.getElementById("quick-price");
 const quickDescription = document.getElementById("quick-description");
 const quickAdd = document.getElementById("quick-add");
 
+const toast = document.getElementById("toast");
+
 let allProducts = [];
 let currentFilter = "Alle";
 let searchTerm = "";
 let sortMode = "empfohlen";
 let quickProductId = null;
 let quickResetTimer = null;
+let toastTimer = null;
+let previousCartQuantity = null;
 let cart = loadCart();
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -93,6 +102,23 @@ function formatPrice(price) {
     return price.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
 }
 
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+}
+
+function bumpCartCount() {
+    if (reduceMotion) {
+        return;
+    }
+
+    cartCount.classList.remove("bump");
+    void cartCount.offsetWidth;
+    cartCount.classList.add("bump");
+}
+
 function loadCart() {
     try {
         const stored = JSON.parse(localStorage.getItem(CART_KEY));
@@ -133,6 +159,12 @@ function addToCart(id) {
     const key = String(id);
     cart[key] = Math.min((cart[key] || 0) + 1, MAX_QUANTITY);
     updateCart();
+
+    const product = getProduct(key);
+
+    if (product && !quickDialog.open && !cartDialog.open) {
+        showToast(product.name + " zum Warenkorb hinzugefügt");
+    }
 }
 
 function changeQuantity(id, change) {
@@ -229,6 +261,25 @@ function createCartItem(product, quantity) {
     return item;
 }
 
+function renderShipping(totalCents, hasItems) {
+    const missingCents = FREE_SHIPPING_CENTS - totalCents;
+    const progress = Math.min(totalCents / FREE_SHIPPING_CENTS, 1);
+
+    cartShippingFill.style.width = Math.round(progress * 100) + "%";
+    cartShippingBar.setAttribute("aria-valuemax", String(FREE_SHIPPING_CENTS / 100));
+    cartShippingBar.setAttribute(
+        "aria-valuenow",
+        String(Math.min(totalCents, FREE_SHIPPING_CENTS) / 100)
+    );
+
+    cartShippingText.textContent = missingCents > 0
+        ? "Noch " + formatPrice(missingCents / 100) + " bis zum kostenlosen Versand"
+        : "Du bekommst kostenlosen Versand";
+
+    cartShipping.classList.toggle("is-complete", missingCents <= 0);
+    cartShipping.hidden = !hasItems;
+}
+
 function renderCart() {
     const entries = Object.entries(cart);
     const totalQuantity = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
@@ -247,10 +298,17 @@ function renderCart() {
         cartItems.appendChild(createCartItem(product, quantity));
     });
 
+    if (previousCartQuantity !== null && totalQuantity > previousCartQuantity) {
+        bumpCartCount();
+    }
+
+    previousCartQuantity = totalQuantity;
+
     cartCount.textContent = String(totalQuantity);
     cartTotal.textContent = formatPrice(totalCents / 100);
     cartEmpty.hidden = totalQuantity > 0;
     cartFoot.hidden = totalQuantity === 0;
+    renderShipping(totalCents, totalQuantity > 0);
 }
 
 cartOpen.addEventListener("click", () => {
