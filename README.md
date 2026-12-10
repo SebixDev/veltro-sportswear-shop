@@ -18,7 +18,7 @@ Modern, klar und sportlich: ein dunkles Design im Glas-Look mit leuchtenden Farb
 
 ## Der Onlineshop
 
-Im Shop können Besucher die Kollektion nach Kategorien durchstöbern, nach Produkten suchen, die Liste nach Preis oder Name sortieren und Produkte in den Warenkorb legen. Ein Klick auf ein Produkt öffnet eine Schnellansicht mit Beschreibung. Ein Klick auf eine Kategorie zeigt nur die passenden Produkte, mit "Alle" erscheint wieder das ganze Sortiment. Im Warenkorb lassen sich Mengen ändern und Artikel entfernen, die Gesamtsumme wird automatisch berechnet.
+Im Shop können Besucher die Kollektion nach Kategorien durchstöbern, nach Produkten suchen, die Liste nach Preis oder Name sortieren und Produkte in den Warenkorb legen. Ein Klick auf ein Produkt öffnet eine Schnellansicht mit Beschreibung. Ein Klick auf eine Kategorie zeigt nur die passenden Produkte, mit "Alle" erscheint wieder das ganze Sortiment. Im Warenkorb lassen sich Mengen ändern und Artikel entfernen, die Gesamtsumme wird automatisch berechnet. Ein Fortschrittsbalken zeigt, wie viel noch bis zum kostenlosen Versand fehlt (ab 50 €).
 
 ## Aktueller Stand
 
@@ -30,9 +30,10 @@ Die Website befindet sich in der Entwicklung. Fertig sind bisher:
 - Suche und Sortierung der Produkte
 - Schnellansicht für Produkte
 - Warenkorb mit Mengenänderung, Gesamtsumme und Speicherung im Browser
+- Hinweis beim Hinzufügen und Fortschrittsbalken bis zum kostenlosen Versand
 - Footer mit Links zu Impressum, Datenschutz und AGB
 - Menü für die Handy-Ansicht
 - Dunkles Glas-Design mit Farbverläufen
 - Animationen: Inhalte blenden beim Scrollen ein
 
-Alle Produkte und Namen sind erfunden.
+Alle Produkte, Namen und Versandregeln sind erfunden.
