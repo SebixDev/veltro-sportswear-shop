@@ -1,4 +1,6 @@
 const CART_KEY = "veltro-cart";
+const THEME_KEY = "veltro-theme";
+const THEMES = ["blau", "violett", "gruen", "orange"];
 const MAX_QUANTITY = 99;
 const FREE_SHIPPING_CENTS = 5000;
 
@@ -10,6 +12,10 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const searchInput = document.getElementById("search");
 const sortSelect = document.getElementById("sort");
 const resultCount = document.getElementById("result-count");
+
+const themeToggle = document.getElementById("theme-toggle");
+const themeMenu = document.getElementById("theme-menu");
+const themeOptions = document.querySelectorAll(".theme-option");
 
 const cartOpen = document.getElementById("cart-open");
 const cartClose = document.getElementById("cart-close");
@@ -76,6 +82,58 @@ function initReveal() {
         .forEach(revealOnScroll);
 }
 
+function loadTheme() {
+    try {
+        return localStorage.getItem(THEME_KEY);
+    } catch (error) {
+        return null;
+    }
+}
+
+function saveTheme(theme) {
+    try {
+        localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+function applyTheme(theme) {
+    const value = THEMES.includes(theme) ? theme : THEMES[0];
+
+    document.documentElement.dataset.theme = value;
+
+    themeOptions.forEach((option) => {
+        option.setAttribute("aria-pressed", String(option.dataset.themeValue === value));
+    });
+}
+
+function closeThemeMenu() {
+    themeMenu.hidden = true;
+    themeToggle.setAttribute("aria-expanded", "false");
+}
+
+themeToggle.addEventListener("click", () => {
+    const willOpen = themeMenu.hidden;
+    themeMenu.hidden = !willOpen;
+    themeToggle.setAttribute("aria-expanded", String(willOpen));
+});
+
+themeOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+        const theme = option.dataset.themeValue;
+        applyTheme(theme);
+        saveTheme(theme);
+        closeThemeMenu();
+    });
+});
+
+document.addEventListener("click", (event) => {
+    if (!themeMenu.hidden && !event.target.closest(".theme-switcher")) {
+        closeThemeMenu();
+    }
+});
+
 function closeMenu() {
     nav.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
@@ -93,8 +151,15 @@ nav.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        closeMenu();
+    if (event.key !== "Escape") {
+        return;
+    }
+
+    closeMenu();
+
+    if (!themeMenu.hidden) {
+        closeThemeMenu();
+        themeToggle.focus();
     }
 });
 
@@ -548,6 +613,7 @@ async function loadProducts() {
     }
 }
 
+applyTheme(loadTheme());
 initReveal();
 renderCart();
 loadProducts();
