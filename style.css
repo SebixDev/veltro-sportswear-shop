@@ -173,6 +173,21 @@ h2::after {
 .qty-btn:active,
 .btn:active { transform: scale(0.96); }
 
+.spotlight {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background:
+        radial-gradient(14rem circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.2), transparent 65%),
+        radial-gradient(26rem circle at var(--mx, 50%) var(--my, 50%), rgba(var(--c1), 0.22), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+}
+
+.has-spotlight:hover > .spotlight { opacity: 1; }
+
 .hero,
 .section,
 .site-footer {
@@ -409,6 +424,11 @@ h2::after {
 }
 
 .hero-box > * { position: relative; z-index: 1; }
+
+.hero-box > .spotlight {
+    position: absolute;
+    z-index: 0;
+}
 
 .hero-box h1 {
     margin-bottom: 1.25rem;
@@ -1036,6 +1056,8 @@ select.field {
         opacity: 1;
         transform: none;
     }
+
+    .spotlight { display: none; }
 }
 
 @media (max-width: 900px) {
