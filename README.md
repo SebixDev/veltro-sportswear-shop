@@ -8,7 +8,7 @@ VELTRO ist eine moderne Sportmarke mit eigenem Onlineshop für Sportswear. Die K
 
 ## Das Design
 
-Modern, klar und sportlich: ein dunkles Design im Glas-Look mit leuchtenden Farbverläufen. Header, Karten, Buttons und Fenster wirken wie durchsichtiges Glas. Die Akzentfarbe lässt sich über einen Umschalter im Header ändern (Blau, Violett, Grün oder Orange), die Wahl bleibt gespeichert. Beim Scrollen blenden die Inhalte sanft ein. Die Seite funktioniert am Computer ebenso wie auf dem Handy.
+Modern, klar und sportlich: ein dunkles Design im Glas-Look mit leuchtenden Farbverläufen. Header, Karten, Buttons und Fenster wirken wie durchsichtiges Glas, und auf dem Computer folgt ein Lichtreflex der Maus. Die Akzentfarbe lässt sich über einen Umschalter im Header ändern (Blau, Violett, Grün oder Orange), die Wahl bleibt gespeichert. Beim Scrollen blenden die Inhalte sanft ein. Die Seite funktioniert am Computer ebenso wie auf dem Handy.
 
 ## Sortiment
 
@@ -34,7 +34,7 @@ Die Website befindet sich in der Entwicklung. Fertig sind bisher:
 - Farbthema-Umschalter mit vier Farben
 - Footer mit Links zu Impressum, Datenschutz und AGB
 - Menü für die Handy-Ansicht
-- Dunkles Glas-Design mit Farbverläufen
+- Dunkles Glas-Design mit Farbverläufen und Lichtreflex der Maus
 - Animationen: Inhalte blenden beim Scrollen ein
 
 Alle Produkte, Namen und Versandregeln sind erfunden.
