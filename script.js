@@ -82,6 +82,37 @@ function initReveal() {
         .forEach(revealOnScroll);
 }
 
+function addSpotlight(element) {
+    element.classList.add("has-spotlight");
+
+    const spotlight = document.createElement("span");
+    spotlight.className = "spotlight";
+    spotlight.setAttribute("aria-hidden", "true");
+    element.appendChild(spotlight);
+}
+
+function initSpotlight() {
+    document
+        .querySelectorAll(".site-header, .hero-box, .category")
+        .forEach(addSpotlight);
+}
+
+document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch" || !(event.target instanceof Element)) {
+        return;
+    }
+
+    const target = event.target.closest(".has-spotlight");
+
+    if (!target) {
+        return;
+    }
+
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--mx", event.clientX - rect.left + "px");
+    target.style.setProperty("--my", event.clientY - rect.top + "px");
+});
+
 function loadTheme() {
     try {
         return localStorage.getItem(THEME_KEY);
@@ -498,6 +529,7 @@ function createProductCard(product) {
     addButton.addEventListener("click", () => addToCart(product.id));
 
     card.append(image, name, category, price, addButton);
+    addSpotlight(card);
     return card;
 }
 
@@ -614,6 +646,7 @@ async function loadProducts() {
 }
 
 applyTheme(loadTheme());
+initSpotlight();
 initReveal();
 renderCart();
 loadProducts();
