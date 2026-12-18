@@ -597,6 +597,20 @@ select.field {
     box-shadow: var(--glass-edge), 0 10px 28px var(--glow);
 }
 
+.favorites-count {
+    display: inline-block;
+    min-width: 1.4rem;
+    margin-left: 0.35rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--white);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.filter-btn[aria-pressed="true"] .favorites-count { background: rgba(255, 255, 255, 0.28); }
+
 .product-card {
     position: relative;
     display: flex;
@@ -675,6 +689,56 @@ select.field {
     opacity: 1;
     transform: none;
 }
+
+.fav-btn {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.fav-btn:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.26);
+}
+
+.fav-btn:active { transform: scale(0.92); }
+
+.fav-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: fill 0.2s, stroke 0.2s;
+}
+
+.fav-btn[aria-pressed="true"] {
+    border-color: rgba(255, 77, 109, 0.6);
+    background: rgba(255, 77, 109, 0.18);
+    box-shadow: 0 0 18px rgba(255, 77, 109, 0.45);
+}
+
+.fav-btn[aria-pressed="true"] .fav-icon {
+    fill: #ff4d6d;
+    stroke: #ff4d6d;
+}
+
+.fav-btn.pop { animation: heart-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
 
 .product-name {
     padding: 0 0.2rem;
@@ -1028,6 +1092,13 @@ select.field {
 @keyframes pop {
     0% { transform: scale(1); }
     40% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heart-pop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.35); }
+    65% { transform: scale(0.92); }
     100% { transform: scale(1); }
 }
 
