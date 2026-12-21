@@ -1,5 +1,6 @@
 const CART_KEY = "veltro-cart";
 const THEME_KEY = "veltro-theme";
+const FAVORITES_KEY = "veltro-favorites";
 const THEMES = ["blau", "violett", "gruen", "orange"];
 const MAX_QUANTITY = 99;
 const FREE_SHIPPING_CENTS = 5000;
@@ -12,6 +13,7 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const searchInput = document.getElementById("search");
 const sortSelect = document.getElementById("sort");
 const resultCount = document.getElementById("result-count");
+const favoritesCount = document.getElementById("favorites-count");
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeMenu = document.getElementById("theme-menu");
@@ -50,6 +52,7 @@ let quickResetTimer = null;
 let toastTimer = null;
 let previousCartQuantity = null;
 let cart = loadCart();
+let favorites = loadFavorites();
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -239,6 +242,72 @@ function saveCart() {
         localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch (error) {
         console.error(error);
+    }
+}
+
+function loadFavorites() {
+    try {
+        const stored = JSON.parse(localStorage.getItem(FAVORITES_KEY));
+
+        if (Array.isArray(stored)) {
+            return new Set(
+                stored
+                    .filter((id) => typeof id === "string" || Number.isInteger(id))
+                    .map(String)
+            );
+        }
+    } catch (error) {
+        return new Set();
+    }
+
+    return new Set();
+}
+
+function saveFavorites() {
+    try {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+function updateFavoritesCount() {
+    favoritesCount.textContent = String(favorites.size);
+}
+
+function pruneFavorites() {
+    [...favorites].forEach((id) => {
+        if (!getProduct(id)) {
+            favorites.delete(id);
+        }
+    });
+
+    saveFavorites();
+    updateFavoritesCount();
+}
+
+function toggleFavorite(id, button) {
+    const key = String(id);
+    const isFavorite = !favorites.has(key);
+
+    if (isFavorite) {
+        favorites.add(key);
+    } else {
+        favorites.delete(key);
+    }
+
+    saveFavorites();
+    updateFavoritesCount();
+    button.setAttribute("aria-pressed", String(isFavorite));
+
+    if (isFavorite && !reduceMotion) {
+        button.classList.remove("pop");
+        void button.offsetWidth;
+        button.classList.add("pop");
+    }
+
+    if (currentFilter === "Favoriten") {
+        renderProducts();
     }
 }
 
@@ -503,6 +572,18 @@ function createProductCard(product) {
     quickButton.appendChild(quickLabel);
     image.appendChild(quickButton);
 
+    const favoriteButton = document.createElement("button");
+    favoriteButton.className = "fav-btn";
+    favoriteButton.type = "button";
+    favoriteButton.setAttribute("aria-label", "Favorit: " + product.name);
+    favoriteButton.setAttribute("aria-pressed", String(favorites.has(String(product.id))));
+    favoriteButton.innerHTML =
+        '<svg class="fav-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>' +
+        "</svg>";
+    favoriteButton.addEventListener("click", () => toggleFavorite(product.id, favoriteButton));
+    image.appendChild(favoriteButton);
+
     const name = document.createElement("h3");
     name.className = "product-name";
 
@@ -541,9 +622,15 @@ function updateFilterButtons() {
 }
 
 function getVisibleProducts() {
-    let list = currentFilter === "Alle"
-        ? allProducts
-        : allProducts.filter((product) => product.category === currentFilter);
+    let list;
+
+    if (currentFilter === "Alle") {
+        list = allProducts;
+    } else if (currentFilter === "Favoriten") {
+        list = allProducts.filter((product) => favorites.has(String(product.id)));
+    } else {
+        list = allProducts.filter((product) => product.category === currentFilter);
+    }
 
     const term = searchTerm.trim().toLocaleLowerCase("de");
 
@@ -567,6 +654,20 @@ function getVisibleProducts() {
     return list;
 }
 
+function getEmptyMessage() {
+    const term = searchTerm.trim();
+
+    if (term) {
+        return "Keine Produkte für „" + term + "“ gefunden.";
+    }
+
+    if (currentFilter === "Favoriten") {
+        return "Du hast noch keine Favoriten. Tippe bei einem Produkt auf das Herz.";
+    }
+
+    return "In dieser Kategorie gibt es noch keine Produkte.";
+}
+
 function renderProducts(animate = false) {
     const visibleProducts = getVisibleProducts();
 
@@ -583,12 +684,7 @@ function renderProducts(animate = false) {
     if (visibleProducts.length === 0) {
         const empty = document.createElement("p");
         empty.className = "product-empty";
-        const term = searchTerm.trim();
-
-        empty.textContent = term
-            ? "Keine Produkte für „" + term + "“ gefunden."
-            : "In dieser Kategorie gibt es noch keine Produkte.";
-
+        empty.textContent = getEmptyMessage();
         productList.appendChild(empty);
         return;
     }
@@ -638,6 +734,7 @@ async function loadProducts() {
 
         allProducts = await response.json();
         pruneCart();
+        pruneFavorites();
         renderProducts(true);
     } catch (error) {
         productError.textContent = "Die Produkte konnten nicht geladen werden.";
@@ -646,6 +743,7 @@ async function loadProducts() {
 }
 
 applyTheme(loadTheme());
+updateFavoritesCount();
 initSpotlight();
 initReveal();
 renderCart();
