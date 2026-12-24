@@ -7,6 +7,7 @@ const FREE_SHIPPING_CENTS = 5000;
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.getElementById("nav");
+const navLinks = document.querySelectorAll(".nav a[data-filter]");
 const productList = document.getElementById("product-list");
 const productError = document.getElementById("product-error");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -51,6 +52,8 @@ let quickProductId = null;
 let quickResetTimer = null;
 let toastTimer = null;
 let previousCartQuantity = null;
+let scrollProgressBar = null;
+let scrollFrame = null;
 let cart = loadCart();
 let favorites = loadFavorites();
 
@@ -115,6 +118,32 @@ document.addEventListener("pointermove", (event) => {
     target.style.setProperty("--mx", event.clientX - rect.left + "px");
     target.style.setProperty("--my", event.clientY - rect.top + "px");
 });
+
+function updateScrollProgress() {
+    scrollFrame = null;
+
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+
+    scrollProgressBar.style.setProperty("--progress", String(Math.min(Math.max(progress, 0), 1)));
+}
+
+function requestScrollProgress() {
+    if (scrollFrame === null) {
+        scrollFrame = requestAnimationFrame(updateScrollProgress);
+    }
+}
+
+function initScrollProgress() {
+    scrollProgressBar = document.createElement("div");
+    scrollProgressBar.className = "scroll-progress";
+    scrollProgressBar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(scrollProgressBar);
+
+    window.addEventListener("scroll", requestScrollProgress, { passive: true });
+    window.addEventListener("resize", requestScrollProgress);
+    updateScrollProgress();
+}
 
 function loadTheme() {
     try {
@@ -619,6 +648,17 @@ function updateFilterButtons() {
         const isActive = button.dataset.filter === currentFilter;
         button.setAttribute("aria-pressed", String(isActive));
     });
+
+    navLinks.forEach((link) => {
+        const isActive = link.dataset.filter === currentFilter;
+        link.classList.toggle("is-active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "true");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
 }
 
 function getVisibleProducts() {
@@ -744,6 +784,7 @@ async function loadProducts() {
 
 applyTheme(loadTheme());
 updateFavoritesCount();
+initScrollProgress();
 initSpotlight();
 initReveal();
 renderCart();
