@@ -8,7 +8,7 @@ VELTRO ist eine moderne Sportmarke mit eigenem Onlineshop für Sportswear. Die K
 
 ## Das Design
 
-Modern, klar und sportlich: ein dunkles Design im Glas-Look mit leuchtenden Farbverläufen. Header, Karten, Buttons und Fenster wirken wie durchsichtiges Glas, und auf dem Computer folgt ein Lichtreflex der Maus. Die Akzentfarbe lässt sich über einen Umschalter im Header ändern (Blau, Violett, Grün oder Orange), die Wahl bleibt gespeichert. Beim Scrollen blenden die Inhalte sanft ein, und ein Fortschrittsbalken am oberen Rand zeigt, wie weit man auf der Seite ist. Die Seite funktioniert am Computer ebenso wie auf dem Handy.
+Modern, klar und sportlich: ein dunkles Design im Glas-Look mit leuchtenden Farbverläufen. Header, Karten, Buttons und Fenster wirken wie durchsichtiges Glas, und auf dem Computer folgt ein Lichtreflex der Maus. Die Akzentfarbe lässt sich über einen Umschalter im Header ändern (Blau, Violett, Grün oder Orange), die Wahl bleibt gespeichert. Ein Laufband mit Vorteilen läuft unter dem Hero, beim Scrollen blenden die Inhalte sanft ein, und ein Fortschrittsbalken am oberen Rand zeigt, wie weit man auf der Seite ist. Die Seite funktioniert am Computer ebenso wie auf dem Handy.
 
 ## Sortiment
 
@@ -24,7 +24,7 @@ Im Shop können Besucher die Kollektion nach Kategorien durchstöbern, nach Prod
 
 Die Website befindet sich in der Entwicklung. Fertig sind bisher:
 
-- Startseite mit schwebender Navigation, Hero-Bereich und Kategorien
+- Startseite mit schwebender Navigation, Hero-Bereich, Laufband und Kategorien
 - Produkte mit Beschreibung, die aus einer Produktliste geladen werden (aktuell vier Beispielprodukte pro Kategorie, noch ohne Bilder)
 - Filter nach Kategorien mit Hervorhebung in der Navigation
 - Suche und Sortierung der Produkte
@@ -36,6 +36,6 @@ Die Website befindet sich in der Entwicklung. Fertig sind bisher:
 - Footer mit Links zu Impressum, Datenschutz und AGB
 - Menü für die Handy-Ansicht
 - Dunkles Glas-Design mit Farbverläufen und Lichtreflex der Maus
-- Animationen: Inhalte blenden beim Scrollen ein, Scroll-Fortschrittsbalken
+- Animationen: Inhalte blenden beim Scrollen ein, Scroll-Fortschrittsbalken, Laufband
 
 Alle Produkte, Namen und Versandregeln sind erfunden.
